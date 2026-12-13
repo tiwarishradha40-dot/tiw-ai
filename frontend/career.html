@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIW Career AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .career-container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .career-container h1 {
+            font-size: 42px;
+            text-align: center;
+        }
+
+        .career-container > p {
+            text-align: center;
+            color: #64718a;
+            margin-bottom: 35px;
+        }
+
+        .career-form {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #e8edf5;
+        }
+
+        .career-form label {
+            display: block;
+            font-weight: bold;
+            margin: 20px 0 10px;
+        }
+
+        .career-form textarea {
+            width: 100%;
+            min-height: 170px;
+            padding: 15px;
+            border: 1px solid #dce3ef;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .career-form input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px dashed #2878f0;
+            border-radius: 8px;
+            background: #f5f8ff;
+            box-sizing: border-box;
+        }
+
+        .career-form button {
+            margin-top: 22px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .career-form button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #result {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.7;
+            display: none;
+        }
+
+        #status {
+            margin-top: 15px;
+            color: #2878f0;
+        }
+
+        .upload-note {
+            color: #64718a;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">TIW <span>AI.</span></a>
+    <a href="index.html">Back to Home</a>
+</header>
+
+<main class="career-container">
+
+    <p class="eyebrow">YOUR PERSONAL AI CAREER ASSISTANT</p>
+
+    <h1>Build a smarter career.</h1>
+
+    <p>
+        Analyze your resume, identify skill gaps and prepare
+        for your next job opportunity.
+    </p>
+
+    <div class="career-form">
+
+        <label for="resume">Paste Your Resume</label>
+
+        <textarea
+            id="resume"
+            placeholder="Paste your resume text here..."
+        ></textarea>
+
+        <div style="margin-top:20px;">
+
+            <label for="resumeFile">
+                Or Upload Your Resume (PDF)
+            </label>
+
+            <input
+                type="file"
+                id="resumeFile"
+                accept=".pdf,application/pdf"
+            >
+
+            <p class="upload-note">
+                PDF only · Maximum file size 5 MB
+            </p>
+
+        </div>
+
+        <label for="job">Job Description</label>
+
+        <textarea
+            id="job"
+            placeholder="Paste the job description here..."
+        ></textarea>
+
+        <button
+            class="primary-button"
+            id="analyzeButton"
+            onclick="analyzeResume()"
+        >
+            Analyze My Resume
+        </button>
+
+        <p id="status"></p>
+
+    </div>
+
+    <div id="result"></div>
+
+</main>
+
+<script>
+
+async function analyzeResume() {
+
+    const resume = document.getElementById("resume").value.trim();
+    const job = document.getElementById("job").value.trim();
+    const pdfFile = document.getElementById("resumeFile").files[0];
+
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+    const button = document.getElementById("analyzeButton");
+
+    // Validate resume
+    if (!pdfFile && resume.length < 30) {
+        status.textContent =
+            "Please paste your resume or upload a PDF.";
+        return;
+    }
+
+    // Validate job description
+    if (job.length < 30) {
+        status.textContent =
+            "Please enter a valid job description.";
+        return;
+    }
+
+    // Validate PDF
+    if (pdfFile) {
+
+        if (pdfFile.type !== "application/pdf" &&
+            !pdfFile.name.toLowerCase().endsWith(".pdf")) {
+
+            status.textContent = "Please upload a PDF file only.";
+            return;
+        }
+
+        if (pdfFile.size > 5 * 1024 * 1024) {
+            status.textContent = "PDF must be smaller than 5 MB.";
+            return;
+        }
+    }
+
+    button.disabled = true;
+    button.textContent = "Analyzing...";
+    status.textContent = "TIW AI is analyzing your resume...";
+    result.style.display = "none";
+
+    try {
+
+        let response;
+
+        // PDF upload
+        if (pdfFile) {
+
+            const formData = new FormData();
+
+            formData.append("resume_file", pdfFile);
+            formData.append("job_description", job);
+
+            response = await fetch(
+                "http://127.0.0.1:8000/analyze-pdf",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+        } else {
+
+            // Text resume analysis
+            response = await fetch(
+                "http://127.0.0.1:8000/analyze",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        resume: resume,
+                        job_description: job
+                    })
+                }
+            );
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Resume analysis failed."
+            );
+        }
+
+        result.textContent = data.analysis;
+        result.style.display = "block";
+
+        status.textContent =
+            "Your resume analysis is complete!";
+
+    } catch (error) {
+
+        status.textContent = "Error: " + error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Analyze My Resume";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

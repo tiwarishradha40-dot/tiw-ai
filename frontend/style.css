@@ -1,0 +1,265 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8faff;
+    color: #14213d;
+    line-height: 1.6;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #14213d;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #2878f0;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #536078;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #2878f0;
+}
+
+.nav-button,
+.primary-button {
+    background: #2878f0;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #f8faff, #eaf2ff);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #2878f0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(42px, 5vw, 66px);
+    line-height: 1.12;
+    margin-bottom: 24px;
+}
+
+h1 span {
+    color: #2878f0;
+}
+
+.hero-description {
+    color: #64718a;
+    font-size: 17px;
+    max-width: 550px;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.secondary-button {
+    color: #2878f0;
+    border: 1px solid #2878f0;
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero-visual {
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #2878f0, #78aaff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    box-shadow: 0 25px 70px rgba(40, 120, 240, 0.25);
+    flex-shrink: 0;
+}
+
+.ai-orb {
+    font-size: 90px;
+    font-weight: 800;
+}
+
+.hero-visual p {
+    font-size: 13px;
+}
+
+.section {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 45px;
+    text-align: left;
+}
+
+.card {
+    background: white;
+    padding: 32px;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(20, 33, 61, 0.08);
+}
+
+.card-icon {
+    font-size: 30px;
+    color: #2878f0;
+}
+
+.card h3 {
+    margin: 18px 0 12px;
+}
+
+.card p,
+.about p,
+.services p {
+    color: #64718a;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 22px;
+    color: #2878f0;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.services {
+    background: white;
+}
+
+.about {
+    background: #edf4ff;
+}
+
+.contact {
+    background: white;
+}
+
+.contact .primary-button {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+footer {
+    padding: 35px 8%;
+    background: #14213d;
+    color: white;
+    text-align: center;
+}
+
+footer .logo {
+    color: white;
+}
+
+footer p {
+    color: #bdc9dc;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 70px 6%;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-visual {
+        width: 220px;
+        height: 220px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section h2 {
+        font-size: 28px;
+    }
+}
